@@ -55,11 +55,6 @@ The plugin makes three small requests every 10 minutes to `kubra.io` (the same f
 
 This plugin's development referenced the following source(s), whose license is not on the standard permissive allowlist. Review their license terms before relying on or redistributing this plugin:
 
-- [AI Art Frame: uploadImage does not add images to the album that next/previous commands navigate — next stuck until a Mobile-App upload re-syncs the album · Issue #489 · OpenWonderLabs/SwitchBotAPI · GitHub](https://github.com/OpenWonderLabs/SwitchBotAPI/issues/489) -- license: unknown
-- [Add support for CRUD image functionality in AI Art Frame in the API · Issue #461 · OpenWonderLabs/SwitchBotAPI · GitHub](https://github.com/OpenWonderLabs/SwitchBotAPI/issues/461) -- license: unknown
-- [feat: port pySwitchbot 3.8.3-3.15.1 by donavanbecker · Pull Request #366 · OpenWonderLabs/node-switchbot · GitHub](https://github.com/OpenWonderLabs/node-switchbot/pull/366) -- license: ISC
-- [SwitchBotAPI/devices/others/ai-art-frame.md at main · OpenWonderLabs/SwitchBotAPI · GitHub](https://github.com/OpenWonderLabs/SwitchBotAPI/blob/main/devices/others/ai-art-frame.md) -- license: unknown
-- [GitHub - OpenWonderLabs/SwitchBotAPI: SwitchBot Open API Documents · GitHub](https://github.com/OpenWonderLabs/SwitchBotAPI) -- license: unknown
 - [fgregg/kubra](https://github.com/fgregg/kubra) -- license: NOASSERTION
 - [mrcolbyrussell/power-outage-data](https://github.com/mrcolbyrussell/power-outage-data) -- license: unknown
 - [GitHub - peterg889/power-tracker · GitHub](https://github.com/peterg889/power-tracker) -- license: unknown
