@@ -1,0 +1,298 @@
+{
+  "profile": {
+    "editors": [
+      {
+        "id": "ko_outage",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1",
+            "names": {
+              "0": "No Outage",
+              "1": "Outage"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ko_count",
+        "ranges": [
+          {
+            "uom": "56",
+            "min": 0,
+            "max": 100000000,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ko_percent",
+        "ranges": [
+          {
+            "uom": "51",
+            "min": 0,
+            "max": 100,
+            "step": 0.001,
+            "prec": 3
+          }
+        ]
+      },
+      {
+        "id": "ko_minutes",
+        "ranges": [
+          {
+            "uom": "45",
+            "min": 0,
+            "max": 525600,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ko_time",
+        "ranges": [
+          {
+            "uom": "151",
+            "min": 0,
+            "max": 4294967295,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ED_CONTROLLER_ST",
+        "ranges": [
+          {
+            "subset": "0,1",
+            "uom": "25",
+            "names": {
+              "0": "Not Connected",
+              "1": "Connected"
+            }
+          }
+        ]
+      }
+    ],
+    "nodedefs": [
+      {
+        "id": "controller",
+        "name": "Power Outage",
+        "properties": [
+          {
+            "id": "ST",
+            "name": "Status",
+            "editor": "ED_CONTROLLER_ST"
+          }
+        ],
+        "cmds": {
+          "sends": [],
+          "accepts": [
+            {
+              "id": "REFRESH",
+              "name": "Refresh Now",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "TESTALERT",
+              "name": "Send Test Alert",
+              "native": "false",
+              "parameters": []
+            }
+          ]
+        },
+        "links": {
+          "ctl": [],
+          "rsp": []
+        }
+      },
+      {
+        "id": "utility",
+        "name": "Utility Outages",
+        "properties": [
+          {
+            "id": "ST",
+            "name": "Outage Active",
+            "editor": "ko_outage"
+          },
+          {
+            "id": "CUST_OUT",
+            "name": "Customers Out",
+            "editor": "ko_count"
+          },
+          {
+            "id": "CUST_PCT",
+            "name": "Percent of Customers Out",
+            "editor": "ko_percent"
+          },
+          {
+            "id": "CUST_SRV",
+            "name": "Customers Served",
+            "editor": "ko_count"
+          },
+          {
+            "id": "OUT_CNT",
+            "name": "Number of Outages",
+            "editor": "ko_count"
+          },
+          {
+            "id": "TIME",
+            "name": "Data Updated",
+            "editor": "ko_time"
+          }
+        ],
+        "cmds": {
+          "sends": [],
+          "accepts": []
+        },
+        "links": {
+          "ctl": [],
+          "rsp": []
+        }
+      },
+      {
+        "id": "area",
+        "name": "Outage Area",
+        "properties": [
+          {
+            "id": "ST",
+            "name": "Outage Active",
+            "editor": "ko_outage"
+          },
+          {
+            "id": "CUST_OUT",
+            "name": "Customers Out",
+            "editor": "ko_count"
+          },
+          {
+            "id": "CUST_PCT",
+            "name": "Percent of Customers Out",
+            "editor": "ko_percent"
+          },
+          {
+            "id": "CUST_SRV",
+            "name": "Customers Served",
+            "editor": "ko_count"
+          },
+          {
+            "id": "OUT_CNT",
+            "name": "Number of Outages",
+            "editor": "ko_count"
+          },
+          {
+            "id": "TIMEREM",
+            "name": "Restoration In",
+            "editor": "ko_minutes"
+          },
+          {
+            "id": "TIME",
+            "name": "Data Updated",
+            "editor": "ko_time"
+          }
+        ],
+        "cmds": {
+          "sends": [],
+          "accepts": []
+        },
+        "links": {
+          "ctl": [],
+          "rsp": []
+        }
+      }
+    ],
+    "linkdefs": []
+  },
+  "server_entry": {
+    "name": "Power Outage",
+    "desc": "Power outage status from any utility's public KUBRA Storm Center outage map (no login needed). Paste the map's kubra.io link in the settings. Shows customers out, percent out, estimated restoration and last update for the whole utility and for the areas you choose, and can send a UD Mobile alert when an outage starts and ends.",
+    "shortPoll": 600,
+    "longPoll": 3600,
+    "isyAccess": false,
+    "requireEisyui": false,
+    "discover": false,
+    "extra_requirements": [
+      "requests>=2.31.0"
+    ]
+  },
+  "readme_body": "# Power Outage (formerly Kubra Outage)\n\nShows power-outage status from your utility's public **KUBRA Storm Center** outage map on your eisy, and can send a **UD Mobile alert** when an outage starts and when it ends. No utility login is needed. It reads the same public data the utility's own outage map shows, and it works with any utility whose outage map is a `kubra.io` link.\n\n## What you get\n\n- A **whole-utility** node: outage yes/no, customers out, percent of customers out, customers served, number of outages, and when the data was last updated.\n- One node for **each place you choose to watch** with the same values plus **Restoration In** (minutes until the utility's estimated restoration time; 0 means no estimate yet).\n- An optional **UD Mobile alert** when an outage starts or ends in a watched place.\n- A **Refresh Now** command on the main node.\n- A **Send Test Alert** command on the main node, to check that alerts reach your phone.\n\nData is checked every 10 minutes. The utility's own map only updates about that often, so checking more often would not help.\n\n## Setup\n\n1. Install the plugin and open its settings page. Nothing is shown until you give it your utility's map link.\n2. In a browser, open your utility's outage map. If its address is a `kubra.io/stormcenter/views/...` link, copy it into **Kubra outage map link**. The whole-utility node appears.\n3. Optional: type your **Utility name**. It is used in the node's name and in alert text. Leave it blank for a plain \"Utility Outages\" node.\n4. Optional: under **Places to watch**, add an entry for each place. Fill the boxes from the biggest area to the smallest. Leave the later boxes blank to watch the whole bigger area.\n   - Atlantic City Electric: county, then town. For example *Camden*, then *Berlin Boro*.\n   - Delmarva Power: state, then county. For example *DE*, then *Sussex*.\n   - Names are not case sensitive, and a partial name works if it matches only one place. If a name does not match, a notice on the settings page lists the valid names.\n5. Leave **Send UD Mobile alerts** on to be notified. **Count as an outage at this many customers** lets you ignore tiny outages (1 = any outage).\n6. Press **Send Test Alert** on the main node. A test notification should arrive in UD Mobile. If it does not, a notice appears on the settings page and the plugin log has the reason.\n\nSwitching to a different utility later is fine: change the link and the places. The old utility's nodes are replaced by the new utility's, and the switch itself sends no alerts.\n\n## What has and has not been tested\n\n- The whole-utility numbers and the area lists were read live from two utilities' maps: Atlantic City Electric (county, then town) and Delmarva Power (state, then county). Both have two levels of areas.\n- The place boxes allow up to three levels, and the code follows nested areas to any depth, but no real utility with three levels has been tried. That part is checked only with made-up data.\n- The test alert was confirmed to arrive in UD Mobile on a real eisy. A real outage start and end alert has not been seen yet; that part is checked only with made-up data.\n- The plugin cannot work out a utility's name from Kubra's data, which is why the name is a setting.\n- Utilities that run Kubra behind their own web address (not a `kubra.io` link) are not supported yet.\n\n## Good to know\n\n- This is **area** data from the utility, not your own meter. It cannot tell you whether *your* house has power, and the eisy itself loses power in an outage unless it has battery backup.\n- Utilities may hide small outage counts: a small outage can appear as a capped value (for example 4) flagged by Kubra. The plugin passes the value along. The percentage is worked out by the plugin from customers out divided by customers served, because Kubra's own percentage is capped on small outages.\n- The first reading after install never sends an alert; alerts happen only when a place changes from no outage to outage or back. The last state is remembered across restarts.\n- **Send Test Alert** sends one fixed test message. It does not look at outage data and does not change what the plugin remembers, so it never causes or hides a real alert. It sends even when **Send UD Mobile alerts** is off, and the message says so.\n- Kubra publishes no official API for this. If it changes its feed, a notice appears on the settings page after three failed checks and the last values are kept.\n- The utility name only applies when the whole-utility node is first created.\n- Alerts are for watched places only, not for the whole-utility node (which is almost always above zero).\n- This plugin was called **Kubra Outage** in versions up to 0.3.0. Only the display name changed; settings, nodes and the saved outage state are unchanged. An already-created controller node may keep showing its old name until you rename it on the Nodes page.\n\n## Data source and fair use\n\nThe plugin makes three small requests every 10 minutes to `kubra.io` (the same files the public map loads). It does not log in, and it identifies itself with a plugin user agent. Kubra's and the utilities' terms of use were not reviewed; use it at your own discretion and please do not lower the polling interval.",
+  "override_bodies": {
+    "start": "    def start(self):\n        import threading\n        import kubra_api\n        st = kubra_api.ensure_state(self)\n        st['started'] = True\n        threading.Thread(target=kubra_api.refresh, args=(self, True), daemon=True).start()\n",
+    "stop": "    def stop(self, *args, **kwargs):\n        import kubra_api\n        kubra_api.ensure_state(self)['stopping'] = True\n",
+    "shortPoll": "    def shortPoll(self, *args, **kwargs):\n        import threading\n        import kubra_api\n        try:\n            if kubra_api.ensure_state(self)['started']:\n                threading.Thread(target=kubra_api.refresh, args=(self, False), daemon=True).start()\n        except Exception:\n            LOGGER.exception('Kubra poll failed')\n",
+    "longPoll": "    def longPoll(self, *args, **kwargs):\n        pass\n",
+    "processConfig": "    def processConfig(self, *args, **kwargs):\n        pass\n",
+    "parameterHandler": "    def parameterHandler(self, params):\n        pass\n",
+    "customParamHandler": "    def customParamHandler(self, *args, **kwargs):\n        pass\n",
+    "refresh": "    def refresh(self, *args, **kwargs):\n        import threading\n        import kubra_api\n        kubra_api.ensure_state(self)\n        threading.Thread(target=kubra_api.refresh, args=(self, True), daemon=True).start()\n",
+    "testalert": "    def testalert(self, *args, **kwargs):\n        import threading\n        import kubra_api\n        kubra_api.ensure_state(self)\n        threading.Thread(target=kubra_api.send_test_alert, args=(self,), daemon=True).start()\n",
+    "customTypedDataHandler": "    def customTypedDataHandler(self, custom_params):\n        import threading\n        import kubra_api\n        try:\n            self.CustomTypedData.load(custom_params)\n        except Exception:\n            LOGGER.exception('Could not load typed settings')\n        st = kubra_api.ensure_state(self)\n        kubra_api.set_config(self, custom_params)\n        if st['started']:\n            threading.Thread(target=kubra_api.refresh, args=(self, True), daemon=True).start()\n"
+  },
+  "node_classes": {
+    "kubra_api": "\"\"\"KUBRA Storm Center client and refresh logic for the Power Outage plugin.\n\nWritten from scratch against endpoints observed live on real utility maps\n(no code copied from any other project). Kubra publishes no official API for\nthis, so every step is defensive and the plugin shows a notice if the feed\nstops matching what it expects.\n\nFlow (all plain HTTPS GET, no login):\n  1. /stormcenter/views/<viewId>                 -> page; contains instanceId\n  2. /stormcenter/api/v1/stormcenters/<inst>/views/<view>/currentState\n        -> stormcenterDeploymentId and data.interval_generation_data (changes\n           every update cycle)\n  3. /<interval_generation_data>/public/summary-1/data.json   -> utility totals\n  4. /stormcenter/api/v1/stormcenters/<inst>/views/<view>/configuration/<dep>\n        -> {\"config\": {...}} saying where the summary / area report files are\n  5. /<interval_generation_data>/<report source>              -> area report\n        (a tree of areas: ACE is county > town, Delmarva is state > county;\n        the parser follows nested 'areas' to any depth)\n\"\"\"\n\nfrom __future__ import annotations\n\nimport calendar\nimport hashlib\nimport json\nimport os\nimport re\nimport threading\nimport time\nfrom urllib.parse import urlparse\n\nimport requests\nimport udi_interface\n\nimport kubra_nodes\n\nLOGGER = udi_interface.LOGGER\n\nBASE = \"https://kubra.io\"\nDEFAULT_SUMMARY = \"public/summary-1/data.json\"\nHEADERS = {\"User-Agent\": \"Mozilla/5.0 (eisy Power Outage plugin)\"}\nTIMEOUT = 20\nFAIL_NOTICE_AFTER = 3\nFIRST_REPORT_DELAY = 4\nMAX_LEVELS = 3\n\nTEST_ALERT_TITLE = \"Power Outage test alert\"\nTEST_ALERT_BODY = (\"This is a test from the Power Outage plugin. If you can read this on your phone, \"\n                   \"outage alerts will reach you.\")\nTEST_ALERT_OFF_NOTE = (\" Note: outage alerts are switched off in the plugin settings, \"\n                       \"so a real outage will not send one until you turn them on.\")\n\n_UUID = r\"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\"\n\n\n# ---------------------------------------------------------------- small helpers\n\ndef _int(v, default=0):\n    try:\n        if v is None or isinstance(v, bool):\n            return default\n        return int(round(float(v)))\n    except (TypeError, ValueError):\n        return default\n\n\ndef _bool(v, default=True):\n    if isinstance(v, bool):\n        return v\n    if isinstance(v, (int, float)):\n        return bool(v)\n    if isinstance(v, str):\n        s = v.strip().lower()\n        if s in (\"1\", \"true\", \"yes\", \"on\"):\n            return True\n        if s in (\"0\", \"false\", \"no\", \"off\"):\n            return False\n    return default\n\n\ndef _norm(s):\n    return re.sub(r\"\\s+\", \" \", str(s or \"\").strip()).upper()\n\n\ndef pct(out, served):\n    \"\"\"Percent of customers out, worked out from the counts (Kubra's own percent is capped on small outages).\"\"\"\n    if not served or served <= 0:\n        return 0.0\n    return round(out * 100.0 / served, 3)\n\n\ndef parse_time(s):\n    \"\"\"ISO-8601 timestamp (Z or offset, optional fractional seconds of any length) -> epoch seconds, or None.\"\"\"\n    if not s:\n        return None\n    m = re.match(r\"^(\\d{4})-(\\d{2})-(\\d{2})[T ](\\d{2}):(\\d{2}):(\\d{2})(?:\\.\\d+)?(Z|[+-]\\d{2}:?\\d{2})?$\", str(s).strip())\n    if not m:\n        return None\n    y, mo, d, h, mi, se = (int(x) for x in m.groups()[:6])\n    epoch = calendar.timegm((y, mo, d, h, mi, se, 0, 0, 0))\n    tz = m.group(7)\n    if tz and tz != \"Z\":\n        sign = 1 if tz[0] == \"+\" else -1\n        digits = tz[1:].replace(\":\", \"\")\n        epoch -= sign * (int(digits[:2]) * 3600 + int(digits[2:4]) * 60)\n    return epoch\n\n\ndef fmt_time(epoch):\n    \"\"\"Local (eisy time zone) short time text for alerts.\"\"\"\n    try:\n        return time.strftime(\"%a %I:%M %p\", time.localtime(epoch))\n    except Exception:\n        return \"unknown\"\n\n\ndef etr_minutes(etr, now=None):\n    \"\"\"Minutes from now until the estimated restoration time; 0 when there is none or it has passed.\"\"\"\n    if not etr:\n        return 0\n    now = time.time() if now is None else now\n    return max(0, int(round((etr - now) / 60.0)))\n\n\n# ------------------------------------------------------------------- Kubra I/O\n\ndef parse_view_id(url):\n    \"\"\"Pull the Kubra view id out of an outage-map link. Returns None if it is not a kubra.io link.\"\"\"\n    s = str(url or \"\").strip()\n    if re.fullmatch(_UUID, s):\n        return s.lower()\n    try:\n        host = (urlparse(s).hostname or \"\").lower()\n    except ValueError:\n        return None\n    if not (host == \"kubra.io\" or host.endswith(\".kubra.io\")):\n        return None\n    m = re.search(r\"/views/(\" + _UUID + r\")\", s)\n    return m.group(1).lower() if m else None\n\n\ndef _get(url, as_json=True):\n    r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)\n    r.raise_for_status()\n    return r.json() if as_json else r.text\n\n\ndef fetch_instance_id(view_id):\n    text = _get(\"%s/stormcenter/views/%s\" % (BASE, view_id), as_json=False)\n    m = re.search(r\"instanceId\\s*[:=]\\s*['\\\"](\" + _UUID + r\")['\\\"]\", text or \"\")\n    if not m:\n        raise ValueError(\"instanceId not found on the Kubra page for this view\")\n    return m.group(1).lower()\n\n\ndef current_state(inst, view):\n    return _get(\"%s/stormcenter/api/v1/stormcenters/%s/views/%s/currentState?preview=false\" % (BASE, inst, view))\n\n\ndef state_ids(cs):\n    dep = cs[\"stormcenterDeploymentId\"]\n    ig = cs[\"data\"][\"interval_generation_data\"]\n    if not dep or not ig:\n        raise ValueError(\"currentState has no deployment id / data path\")\n    return dep, str(ig).strip(\"/\")\n\n\ndef configuration(inst, view, dep):\n    return _get(\"%s/stormcenter/api/v1/stormcenters/%s/views/%s/configuration/%s?preview=false\" % (BASE, inst, view, dep))\n\n\ndef config_sources(conf):\n    \"\"\"(summary file path, area report file path or None) from the configuration document.\n\n    The real document is {\"version\":..., \"config\": {\"summary\":..., \"reports\":...}}; a flat\n    document with summary/reports at the top level is accepted too.\n    \"\"\"\n    if isinstance(conf, dict) and isinstance(conf.get(\"config\"), dict):\n        conf = conf[\"config\"]\n    summary = DEFAULT_SUMMARY\n    report = None\n    try:\n        src = conf[\"summary\"][\"data\"][\"interval_generation_data\"][\"source\"]\n        if src:\n            summary = str(src).strip(\"/\")\n    except (KeyError, TypeError):\n        pass\n    try:\n        items = conf[\"reports\"][\"data\"][\"interval_generation_data\"]\n        if isinstance(items, dict):\n            items = [items]\n        srcs = [str(i.get(\"source\")).strip(\"/\") for i in (items or []) if isinstance(i, dict) and i.get(\"source\")]\n        if srcs:\n            report = next((s for s in srcs if s.endswith(\"_report.json\")), srcs[0])\n    except (KeyError, TypeError, AttributeError):\n        pass\n    return summary, report\n\n\n# --------------------------------------------------------------------- parsing\n\ndef parse_summary(js):\n    sf = js[\"summaryFileData\"]\n    t = sf[\"totals\"][0]\n    out = _int((t.get(\"total_cust_a\") or {}).get(\"val\"))\n    served = _int(t.get(\"total_cust_s\"))\n    return {\n        \"name\": \"\", \"path\": [], \"area_id\": \"\",\n        \"out\": out, \"served\": served, \"pct\": pct(out, served),\n        \"count\": _int(t.get(\"total_outages\")), \"etr\": None, \"masked\": False,\n        \"updated\": parse_time(sf.get(\"date_generated\")),\n    }\n\n\ndef _area_info(node, path):\n    ca = node.get(\"cust_a\") if isinstance(node.get(\"cust_a\"), dict) else {}\n    out = _int(ca.get(\"val\"))\n    served = _int(node.get(\"cust_s\"))\n    return {\n        \"name\": path[-1], \"path\": path,\n        \"area_id\": str(node.get(\"areaId\") or \"\"),\n        \"out\": out, \"served\": served, \"pct\": pct(out, served),\n        \"count\": _int(node.get(\"n_out\")),\n        \"etr\": parse_time(node.get(\"etr\")),\n        \"masked\": \"mask\" in ca,\n    }\n\n\ndef _build(nodes, parent_path):\n    out = []\n    for a in nodes or []:\n        if not isinstance(a, dict):\n            continue\n        path = list(parent_path) + [str(a.get(\"name\") or \"\").strip()]\n        info = _area_info(a, path)\n        info[\"children\"] = _build(a.get(\"areas\"), path)\n        out.append(info)\n    return out\n\n\ndef parse_report(rep):\n    \"\"\"Area report -> tree: a list of top-level areas, each with 'children' (the areas inside it, to any depth).\n\n    Every area carries its 'path' (names from the top level down to itself).\n    \"\"\"\n    return _build(rep[\"file_data\"][\"areas\"], [])\n\n\ndef match_name(want, names):\n    \"\"\"Match a typed name against valid names. Returns (match or None, candidates).\n\n    Exact (ignoring case/extra spaces) wins; otherwise a unique 'contains' match;\n    several 'contains' matches come back as candidates (ambiguous); none -> (None, []).\n    \"\"\"\n    w = _norm(want)\n    if not w:\n        return None, []\n    for n in names:\n        if _norm(n) == w:\n            return n, []\n    cands = [n for n in names if w in _norm(n)]\n    if len(cands) == 1:\n        return cands[0], []\n    return None, sorted(cands)\n\n\ndef title(s):\n    \"\"\"Title-case a name, but leave short all-capital codes such as DE or MD alone.\"\"\"\n    s = str(s or \"\").strip()\n    return s if (s.isupper() and len(s) <= 3) else s.title()\n\n\ndef label_for(area):\n    \"\"\"'Berlin Boro (Camden)' for a two-level path, 'Camden (all)' for a top-level one, 'Cherry Hill (Camden, NJ)' for three.\"\"\"\n    path = area[\"path\"]\n    if len(path) <= 1:\n        return \"%s (all)\" % title(path[0] if path else area.get(\"name\"))\n    return \"%s (%s)\" % (title(path[-1]), \", \".join(title(p) for p in reversed(path[:-1])))\n\n\ndef node_address(area, view=\"\"):\n    key = \"%s|%s\" % (view, area.get(\"area_id\") or \"|\".join(area.get(\"path\") or []))\n    return \"a\" + hashlib.md5(key.encode(\"utf-8\")).hexdigest()[:10]\n\n\ndef utility_address(view):\n    \"\"\"Each utility gets its own whole-utility node address, so switching utilities replaces the node cleanly.\"\"\"\n    return \"u\" + hashlib.md5(str(view).encode(\"utf-8\")).hexdigest()[:10]\n\n\ndef _bad(kind, typed, cands, valid):\n    if cands:\n        return \"%s '%s' matches more than one: %s.\" % (kind, typed, \", \".join(cands))\n    return \"%s '%s' is not one of: %s.\" % (kind, typed, \", \".join(sorted(valid)))\n\n\ndef resolve_places(places, tops, view=\"\"):\n    \"\"\"Match the customer's places against the utility's report tree. Returns (resolved, problems).\"\"\"\n    resolved, problems, seen = [], [], set()\n    for p in places:\n        levels = list(p.get(\"levels\") or [])\n        if not levels or not _norm(levels[0]):\n            problems.append(\"A place has nothing in the first box.\")\n            continue\n        if any(not _norm(x) for x in levels):\n            problems.append(\"A place has an empty box before a filled one: %s.\"\n                            % \" > \".join(x if _norm(x) else \"(blank)\" for x in levels))\n            continue\n        choices, area, trail, failed = tops, None, [], False\n        for i, want in enumerate(levels):\n            names = [c[\"name\"] for c in choices]\n            if not names:\n                problems.append(\"Box %d ('%s'): there are no areas inside %s.\" % (i + 1, want, \", \".join(reversed(trail))))\n                failed = True\n                break\n            m, cands = match_name(want, names)\n            if not m:\n                typed = want + \"\".join(\", \" + t for t in reversed(trail))\n                problems.append(_bad(\"Box %d\" % (i + 1), typed, cands, names))\n                failed = True\n                break\n            area = next(c for c in choices if c[\"name\"] == m)\n            trail.append(m)\n            choices = area[\"children\"]\n        if failed:\n            continue\n        addr = node_address(area, view)\n        if addr in seen:\n            continue\n        seen.add(addr)\n        resolved.append({\"address\": addr, \"label\": label_for(area), \"area\": area})\n    return resolved, problems\n\n\n# ---------------------------------------------------------------------- config\n\ndef _levels(it):\n    \"\"\"One place entry -> its list of names, trailing blanks dropped. Old county/town keys are still read.\"\"\"\n    vals = [it.get(\"level1\") or it.get(\"county\"), it.get(\"level2\") or it.get(\"town\"), it.get(\"level3\")]\n    out = [str(v or \"\").strip() for v in vals[:MAX_LEVELS]]\n    while out and not out[-1]:\n        out.pop()\n    return out\n\n\ndef normalize_config(data):\n    d = {str(k).lower(): v for k, v in data.items()} if isinstance(data, dict) else {}\n    places = []\n    raw = d.get(\"places\")\n    if isinstance(raw, dict):\n        raw = [raw]\n    for item in raw or []:\n        if isinstance(item, dict):\n            levels = _levels({str(k).lower(): v for k, v in item.items()})\n            if levels:\n                places.append({\"levels\": levels})\n    return {\n        \"kubra_url\": str(d.get(\"kubra_url\") or \"\").strip(),\n        \"utility_name\": str(d.get(\"utility_name\") or \"\").strip(),\n        \"places\": places,\n        \"min_customers\": max(1, _int(d.get(\"min_customers\"), 1)),\n        \"send_alerts\": _bool(d.get(\"send_alerts\"), True),\n    }\n\n\ndef _state_path(ctrl):\n    d = getattr(ctrl, \"persist_dir\", None)\n    return os.path.join(d, \"state.json\") if d else None\n\n\ndef _load(ctrl):\n    out = {\"nodes\": {}, \"outage\": {}, \"view\": None}\n    p = _state_path(ctrl)\n    if not p:\n        return out\n    try:\n        with open(p) as fh:\n            data = json.load(fh)\n        for k in (\"nodes\", \"outage\"):\n            if isinstance(data.get(k), dict):\n                out[k] = data[k]\n        if isinstance(data.get(\"view\"), str):\n            out[\"view\"] = data[\"view\"]\n    except (OSError, ValueError, AttributeError):\n        pass\n    return out\n\n\ndef _save(ctrl, st):\n    p = _state_path(ctrl)\n    if not p:\n        return\n    try:\n        os.makedirs(os.path.dirname(p), exist_ok=True)\n        tmp = p + \".tmp\"\n        with open(tmp, \"w\") as fh:\n            json.dump(st[\"saved\"], fh)\n        os.replace(tmp, p)\n    except OSError:\n        LOGGER.exception(\"Could not save plugin state\")\n\n\ndef ensure_state(ctrl):\n    st = getattr(ctrl, \"ko\", None)\n    if st is None:\n        st = {\n            \"cfg\": normalize_config({}), \"started\": False, \"stopping\": False,\n            \"lock\": threading.Lock(), \"again\": False, \"fails\": 0,\n            \"view\": None, \"inst\": None, \"dep\": None, \"conf\": None, \"conf_dep\": None,\n            \"uaddr\": None, \"nodes\": {}, \"saved\": _load(ctrl),\n        }\n        ctrl.ko = st\n    return st\n\n\ndef set_config(ctrl, data):\n    st = ensure_state(ctrl)\n    st[\"cfg\"] = normalize_config(data)\n    LOGGER.info(\"Settings: %d place(s), alerts %s, min customers %d\",\n                len(st[\"cfg\"][\"places\"]), st[\"cfg\"][\"send_alerts\"], st[\"cfg\"][\"min_customers\"])\n\n\ndef _notice(ctrl, key, text):\n    try:\n        if text:\n            ctrl.poly.Notices[key] = text\n        else:\n            ctrl.poly.Notices.delete(key)\n    except Exception:\n        LOGGER.debug(\"notice %s not changed\", key)\n\n\n# ------------------------------------------------------------------ node work\n\ndef _first_report(ctrl, node):\n    \"\"\"A status sent right after addNode can be lost before the system has saved the node; send again, forced.\"\"\"\n    try:\n        if ensure_state(ctrl)[\"stopping\"]:\n            return\n        if getattr(node, \"last\", None):\n            node.apply(node.last, True)\n    except Exception:\n        LOGGER.exception(\"first report failed\")\n\n\ndef _get_node(ctrl, st, address, cls, name):\n    node = st[\"nodes\"].get(address)\n    if node is not None:\n        return node\n    poly = ctrl.poly\n    node = cls(poly, ctrl.address, poly.getValidAddress(address), poly.getValidName(name))\n    poly.addNode(node)\n    st[\"nodes\"][address] = node\n    st[\"saved\"][\"nodes\"][address] = name\n    t = threading.Timer(FIRST_REPORT_DELAY, _first_report, args=(ctrl, node))\n    t.daemon = True\n    t.start()\n    return node\n\n\ndef _drop_node(ctrl, st, address):\n    try:\n        ctrl.poly.delNode(ctrl.poly.getValidAddress(address))\n    except Exception:\n        LOGGER.exception(\"could not delete node %s\", address)\n    st[\"nodes\"].pop(address, None)\n    st[\"saved\"][\"nodes\"].pop(address, None)\n    st[\"saved\"][\"outage\"].pop(address, None)\n\n\ndef _switch_utility(ctrl, st, view):\n    \"\"\"If the customer pointed the plugin at a different utility, remove the old utility's nodes (new ones get new addresses).\"\"\"\n    saved = st[\"saved\"]\n    if saved.get(\"view\") == view:\n        return\n    if saved.get(\"view\"):\n        LOGGER.info(\"Kubra link changed to a different utility; replacing its nodes\")\n        for addr in list(saved[\"nodes\"]):\n            _drop_node(ctrl, st, addr)\n        saved[\"outage\"].clear()\n        _notice(ctrl, \"places\", None)\n    saved[\"view\"] = view\n    _save(ctrl, st)\n\n\ndef _values(info, thr, updated):\n    v = dict(info)\n    v[\"active\"] = info[\"out\"] >= thr\n    v[\"etr_min\"] = etr_minutes(info.get(\"etr\"))\n    v[\"updated\"] = updated\n    return v\n\n\ndef _alert(ctrl, st, address, label, v):\n    \"\"\"Send a UD Mobile alert on an outage start/end. Returns True if the remembered state changed.\"\"\"\n    outage = st[\"saved\"][\"outage\"]\n    prev = outage.get(address)\n    now = bool(v[\"active\"])\n    outage[address] = now\n    if prev is None:\n        return True          # first time seen: remember, never alert\n    if prev == now:\n        return False\n    if not st[\"cfg\"][\"send_alerts\"]:\n        return True\n    util = st[\"cfg\"][\"utility_name\"]\n    if now:\n        who = (\"A small number of customers (reported as %d)\" % v[\"out\"]) if v.get(\"masked\") else \\\n              (\"%d customer%s\" % (v[\"out\"], \"\" if v[\"out\"] == 1 else \"s\"))\n        body = \"%s without power in %s (%g%% of customers).\" % (who, label, v[\"pct\"])\n        if v.get(\"etr\"):\n            body += \" Estimated restoration %s.\" % fmt_time(v[\"etr\"])\n        else:\n            body += \" No restoration estimate yet.\"\n        if util:\n            body += \" Source: %s.\" % util\n        title_text = \"Power outage: %s\" % label\n    else:\n        title_text = \"Power restored: %s\" % label\n        if util:\n            body = \"%s reports power is back on in %s.\" % (util, label)\n        else:\n            body = \"Power is back on in %s, according to the outage map.\" % label\n    try:\n        ctrl.poly.udm_alert(title_text, body)\n        LOGGER.info(\"Alert sent: %s\", title_text)\n    except Exception:\n        LOGGER.exception(\"UD Mobile alert failed\")\n    return True\n\n\ndef send_test_alert(ctrl):\n    \"\"\"Send one fixed UD Mobile test notification. Returns True if it was handed to the system.\n\n    Never reads Kubra and never touches the remembered outage state, so it cannot cause or hide a real alert.\n    It sends even when outage alerts are switched off in the settings, and says so in the text.\n    \"\"\"\n    st = ensure_state(ctrl)\n    body = TEST_ALERT_BODY\n    if not st[\"cfg\"][\"send_alerts\"]:\n        body += TEST_ALERT_OFF_NOTE\n    try:\n        ctrl.poly.udm_alert(TEST_ALERT_TITLE, body)\n    except Exception as ex:\n        LOGGER.exception(\"UD Mobile test alert failed\")\n        _notice(ctrl, \"testalert\", \"The test alert could not be sent (%s). See the plugin log for details.\" % ex)\n        return False\n    LOGGER.info(\"Test alert sent\")\n    _notice(ctrl, \"testalert\", None)\n    return True\n\n\ndef _apply_places(ctrl, st, summary_updated, tops, force):\n    cfg = st[\"cfg\"]\n    resolved, problems = resolve_places(cfg[\"places\"], tops, st[\"view\"])\n    _notice(ctrl, \"places\", (\"Check Places to watch in the settings. \" + \" \".join(problems)) if problems else None)\n    changed = False\n    for r in resolved:\n        node = _get_node(ctrl, st, r[\"address\"], kubra_nodes.AreaNode, r[\"label\"])\n        v = _values(r[\"area\"], cfg[\"min_customers\"], summary_updated)\n        node.apply(v, force)\n        if _alert(ctrl, st, r[\"address\"], r[\"label\"], v):\n            changed = True\n    if not problems:\n        wanted = {r[\"address\"] for r in resolved}\n        for addr in [a for a in st[\"saved\"][\"nodes\"] if a != st[\"uaddr\"] and a not in wanted]:\n            _drop_node(ctrl, st, addr)\n            changed = True\n    if changed:\n        _save(ctrl, st)\n\n\n# --------------------------------------------------------------------- refresh\n\ndef _fail(ctrl, st, ex):\n    st[\"fails\"] += 1\n    LOGGER.warning(\"Kubra refresh failed (%d in a row): %s\", st[\"fails\"], ex)\n    st[\"inst\"] = None\n    st[\"conf\"] = None\n    st[\"conf_dep\"] = None\n    if st[\"fails\"] >= FAIL_NOTICE_AFTER:\n        _notice(ctrl, \"feed\", \"Could not read outage data from Kubra (%s). The last values are kept and the plugin keeps trying. \"\n                              \"If this lasts, Kubra may have changed its feed.\" % ex)\n\n\ndef _refresh_once(ctrl, st, force):\n    if st[\"stopping\"]:\n        return\n    cfg = st[\"cfg\"]\n    view = parse_view_id(cfg[\"kubra_url\"])\n    if not view:\n        if not cfg[\"kubra_url\"]:\n            _notice(ctrl, \"url\", \"Paste your utility's Kubra outage map link into the settings. Open your utility's outage map \"\n                                 \"in a browser and copy its kubra.io address (it contains /stormcenter/views/).\")\n        else:\n            _notice(ctrl, \"url\", \"The Kubra outage map link in the settings is not a kubra.io link with /views/<id>. \"\n                                 \"Open your utility's outage map and paste its kubra.io address.\")\n        return\n    _notice(ctrl, \"url\", None)\n    if view != st[\"view\"]:\n        st.update(view=view, inst=None, dep=None, conf=None, conf_dep=None)\n    counties = None\n    no_report = False\n    try:\n        if not st[\"inst\"]:\n            st[\"inst\"] = fetch_instance_id(view)\n        cs = current_state(st[\"inst\"], view)\n        dep, ig = state_ids(cs)\n        if cfg[\"places\"] and (st[\"conf\"] is None or st[\"conf_dep\"] != dep):\n            st[\"conf\"] = configuration(st[\"inst\"], view, dep)\n            st[\"conf_dep\"] = dep\n        st[\"dep\"] = dep\n        summary_src, report_src = config_sources(st[\"conf\"]) if st[\"conf\"] else (DEFAULT_SUMMARY, None)\n        summary = parse_summary(_get(\"%s/%s/%s\" % (BASE, ig, summary_src)))\n        if cfg[\"places\"]:\n            if report_src:\n                counties = parse_report(_get(\"%s/%s/%s\" % (BASE, ig, report_src)))\n            else:\n                no_report = True\n    except Exception as ex:  # network, JSON or shape problems all end up here on purpose\n        _fail(ctrl, st, ex)\n        return\n    st[\"fails\"] = 0\n    _notice(ctrl, \"feed\", None)\n    updated = summary.get(\"updated\") or int(time.time())\n\n    _switch_utility(ctrl, st, view)\n    st[\"uaddr\"] = utility_address(view)\n    uname = (\"%s Outages\" % cfg[\"utility_name\"]) if cfg[\"utility_name\"] else \"Utility Outages\"\n    unode = _get_node(ctrl, st, st[\"uaddr\"], kubra_nodes.UtilityNode, uname)\n    unode.apply(_values(summary, cfg[\"min_customers\"], updated), force)\n\n    if not cfg[\"places\"]:\n        _notice(ctrl, \"places\", None)\n        stale = [a for a in st[\"saved\"][\"nodes\"] if a != st[\"uaddr\"]]\n        for addr in stale:\n            _drop_node(ctrl, st, addr)\n        if stale:\n            _save(ctrl, st)\n    elif no_report:\n        _notice(ctrl, \"places\", \"This utility's Kubra map has no area report the plugin can read, \"\n                                \"so only the whole-utility node is shown.\")\n    else:\n        _apply_places(ctrl, st, updated, counties, force)\n\n\ndef refresh(ctrl, force=False):\n    \"\"\"Read Kubra and update every node. Safe to call from any thread; overlapping calls are merged.\"\"\"\n    st = ensure_state(ctrl)\n    if not st[\"lock\"].acquire(blocking=False):\n        st[\"again\"] = True\n        return\n    try:\n        while True:\n            st[\"again\"] = False\n            try:\n                _refresh_once(ctrl, st, force)\n            except Exception:\n                LOGGER.exception(\"unexpected error during refresh\")\n            if not st[\"again\"] or st[\"stopping\"]:\n                break\n            force = True\n    finally:\n        st[\"lock\"].release()\n",
+    "kubra_nodes": "\"\"\"Node classes for the Power Outage plugin: one whole-utility node and one node per watched place.\"\"\"\n\nfrom __future__ import annotations\n\nimport time\n\nimport udi_interface\n\nLOGGER = udi_interface.LOGGER\n\n\ndef _local_text(epoch):\n    try:\n        return time.strftime(\"%a %I:%M %p\", time.localtime(epoch))\n    except Exception:\n        return None\n\n\ndef _send_driver(self, driver, value, force=False, text=None):\n    \"\"\"Set one driver; text= shows a readable string next to the number (falls back on an older udi_interface).\"\"\"\n    try:\n        if text is not None:\n            self.setDriver(driver, value, force=force, text=text)\n        else:\n            self.setDriver(driver, value, force=force)\n    except TypeError:\n        self.setDriver(driver, value, force=force)\n\n\ndef _apply_common(self, v, force=False):\n    \"\"\"Push the readings both node types share.\"\"\"\n    self.last = v\n    self._send(\"ST\", 1 if v.get(\"active\") else 0, force)\n    self._send(\"CUST_OUT\", int(v.get(\"out\", 0)), force)\n    self._send(\"CUST_PCT\", float(v.get(\"pct\", 0.0)), force)\n    self._send(\"CUST_SRV\", int(v.get(\"served\", 0)), force)\n    self._send(\"OUT_CNT\", int(v.get(\"count\", 0)), force)\n    updated = int(v.get(\"updated\") or time.time())\n    self._send(\"TIME\", updated, force, text=_local_text(updated))\n\n\nclass UtilityNode(udi_interface.Node):\n    id = \"utility\"\n    drivers = [\n        {\"driver\": \"ST\", \"value\": 0, \"uom\": 25, \"name\": \"Outage Active\"},\n        {\"driver\": \"CUST_OUT\", \"value\": 0, \"uom\": 56, \"name\": \"Customers Out\"},\n        {\"driver\": \"CUST_PCT\", \"value\": 0, \"uom\": 51, \"name\": \"Percent of Customers Out\"},\n        {\"driver\": \"CUST_SRV\", \"value\": 0, \"uom\": 56, \"name\": \"Customers Served\"},\n        {\"driver\": \"OUT_CNT\", \"value\": 0, \"uom\": 56, \"name\": \"Number of Outages\"},\n        {\"driver\": \"TIME\", \"value\": 0, \"uom\": 151, \"name\": \"Data Updated\"},\n    ]\n    last = None\n    _send = _send_driver\n\n    def apply(self, v, force=False):\n        _apply_common(self, v, force)\n\n\nclass AreaNode(udi_interface.Node):\n    id = \"area\"\n    drivers = [\n        {\"driver\": \"ST\", \"value\": 0, \"uom\": 25, \"name\": \"Outage Active\"},\n        {\"driver\": \"CUST_OUT\", \"value\": 0, \"uom\": 56, \"name\": \"Customers Out\"},\n        {\"driver\": \"CUST_PCT\", \"value\": 0, \"uom\": 51, \"name\": \"Percent of Customers Out\"},\n        {\"driver\": \"CUST_SRV\", \"value\": 0, \"uom\": 56, \"name\": \"Customers Served\"},\n        {\"driver\": \"OUT_CNT\", \"value\": 0, \"uom\": 56, \"name\": \"Number of Outages\"},\n        {\"driver\": \"TIMEREM\", \"value\": 0, \"uom\": 45, \"name\": \"Restoration In\"},\n        {\"driver\": \"TIME\", \"value\": 0, \"uom\": 151, \"name\": \"Data Updated\"},\n    ]\n    last = None\n    _send = _send_driver\n\n    def apply(self, v, force=False):\n        _apply_common(self, v, force)\n        self._send(\"TIMEREM\", int(v.get(\"etr_min\", 0)), force)\n"
+  },
+  "tests": {},
+  "custom_param_docs": null,
+  "custom_typed_params": [
+    {
+      "name": "kubra_url",
+      "title": "Kubra outage map link",
+      "type": "STRING",
+      "isRequired": true,
+      "desc": "The link to your utility's Kubra Storm Center outage map. Open your utility's outage map in a browser and copy the address. It starts with https://kubra.io/stormcenter/views/ followed by a long id. Nothing is shown until you paste it here. Utilities that show the map on their own web address and hide the kubra.io link are not supported yet."
+    },
+    {
+      "name": "utility_name",
+      "title": "Utility name (optional)",
+      "type": "STRING",
+      "desc": "Used in the name of the whole-utility node and in alert text, for example Atlantic City Electric. Leave blank for a plain 'Utility Outages' node. Only applied when the node is first created."
+    },
+    {
+      "name": "places",
+      "title": "Places to watch",
+      "isList": true,
+      "desc": "Areas to get their own node and alerts. Fill the boxes from the biggest area to the smallest. For example, Atlantic City Electric is County then Town (Camden, then Berlin Boro), and Delmarva Power is State then County (DE, then Sussex). Leave the later boxes blank to watch the whole bigger area. Capitalization does not matter, and a partial name works if it matches only one place. If a name does not match, a notice on this page lists the valid names.",
+      "params": [
+        {
+          "name": "level1",
+          "title": "Area (biggest)",
+          "type": "STRING",
+          "isRequired": true,
+          "desc": "The utility's top-level area, such as a county or a state."
+        },
+        {
+          "name": "level2",
+          "title": "Area inside it (optional)",
+          "type": "STRING",
+          "desc": "An area inside the first one, such as a town or a county. Blank = watch the whole first area."
+        },
+        {
+          "name": "level3",
+          "title": "Area inside that (optional)",
+          "type": "STRING",
+          "desc": "Only for utilities whose map has a third level. Blank = watch the whole second area."
+        }
+      ]
+    },
+    {
+      "name": "min_customers",
+      "title": "Count as an outage at this many customers",
+      "type": "NUMBER",
+      "defaultValue": 1,
+      "desc": "A place shows Outage, and sends an alert, only when at least this many customers are out. 1 means any outage. Raise it to ignore tiny outages."
+    },
+    {
+      "name": "send_alerts",
+      "title": "Send UD Mobile alerts",
+      "type": "BOOLEAN",
+      "defaultValue": true,
+      "desc": "When on, a UD Mobile notification is sent when an outage starts and when it ends in a watched place."
+    }
+  ],
+  "controller_class": "Controller",
+  "controller_module": "plugin",
+  "version": "0.3.1"
+}

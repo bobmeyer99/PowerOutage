@@ -1,0 +1,24 @@
+## 2026-12-05T17:26:08.598560+00:00
+
+First version. Reads the public KUBRA Storm Center feed (no login) for any utility whose outage map is a kubra.io link; defaults to Atlantic City Electric. One whole-utility node plus one node per watched county/town (county/town report verified on ACE only). UD Mobile alert when an outage starts/ends in a watched place. Polls every 10 minutes. Written from scratch from endpoints observed live; no third-party code copied.
+
+Sources consulted: https://raw.githubusercontent.com/OpenWonderLabs/SwitchBotAPI/main/devices/others/ai-art-frame.md, AI Art Frame: uploadImage does not add images to the album that next/previous commands navigate — next stuck until a Mobile-App upload re-syncs the album · Issue #489 · OpenWonderLabs/SwitchBotAPI · GitHub, Voice Commands for Changing SwitchBot AI Art Frame Images via Alexa, Add support for CRUD image functionality in AI Art Frame in the API · Issue #461 · OpenWonderLabs/SwitchBotAPI · GitHub, feat: port pySwitchbot 3.8.3-3.15.1 by donavanbecker · Pull Request #366 · OpenWonderLabs/node-switchbot · GitHub (ISC), SwitchBotAPI/devices/others/ai-art-frame.md at main · OpenWonderLabs/SwitchBotAPI · GitHub, SwitchBot AI Art Frame, GitHub - spaanproductions/laravel-switchbot-frame: Laravel SwitchBot AI Art Frame · GitHub (Apache-2.0), GitHub - OpenWonderLabs/SwitchBotAPI: SwitchBot Open API Documents · GitHub, GitHub - OmegaProj3ct/appletv-switchbot-artframe · GitHub (MIT), Do I Need a Hub to Remotely Change the Images on SwitchBot Al Art Frame?, Atlantic City Electric, Atlantic City Electric - Outage Map, Storm Center: Real-Time Utility Mapping Solution, Outage Map, Outage Map, JEA Outage Map, Outage Map, Atlantic City Electric Outage Map: Check and Report Fast, ABC Energy, fgregg/kubra (NOASSERTION), mrcolbyrussell/power-outage-data, GitHub - peterg889/power-tracker · GitHub, power-outage-data/kubra_scraper.py at master · openkentuckiana/power-outage-data · GitHub, GitHub - geoJaSON/em_aggregator · GitHub, Power Utility Data, kubra · PyPI, Outage Map, SMECO Outage Map
+
+## 2026-12-05T17:29:40.613837+00:00
+
+Fix from live testing: Kubra's configuration document nests everything under a top-level 'config' key (config_sources now reads that, and still accepts the flat shape). Test fixtures changed to the real shape. Area fields made generic (first-level area = county for ACE, state for Delmarva; second level = town or county) after confirming Delmarva's report is state > county. State codes such as DE keep their capitals. Fixed a test that wrongly reused ACE's default link.
+
+## 2026-12-05T17:37:56.099218+00:00
+
+Made generic: blank defaults for the Kubra link and utility name (a notice asks the customer to paste their utility's link); places are now a path of up to three boxes (area, area inside it, area inside that) and the report parser handles any depth; each utility gets its own node addresses so switching utilities replaces the old nodes with no false alerts; blank utility name gives 'Utility Outages' and alert text without a source line. Legacy county/town settings keys are still read. Verified live that ACE (county > town) and Delmarva (state > county) are both two levels; the configuration has no plain utility name, so none is derived. Deeper-than-two-level reports are only tested with made-up data.
+
+## 2026-12-05T18:17:00.167841+00:00
+
+Added a 'Send Test Alert' command (TESTALERT) on the controller so UD Mobile delivery can be checked without waiting for a real outage. It sends one fixed test notification, never touches the remembered outage state, still sends when outage alerts are switched off (and says so in the text), and shows a notice if the send fails. Version 0.3.0. Evidence: udi_python_interface API.md documents udm_alert(title, body).
+
+Sources consulted: udi_python_interface/API.md at master · UniversalDevicesInc/udi_python_interface · GitHub (MIT), udi-poly-notification/README.md at master · UniversalDevicesInc-PG3/udi-poly-notification · GitHub (MIT), Release 3.4.8 · UniversalDevicesInc/udi_python_interface · GitHub (MIT), GitHub - jimboca/udi-poly-notification (MIT), Program Notifications? - UD Mobile - Universal Devices Forum, UD Mobile Notifications support? - Notification - Universal Devices Forum, Pushover vs UD mbile and substitution varlabiel - ISY994 - Universal Devices Forum, Notifications based on variables to multiple cell phones - UD Mobile - Universal Devices Forum, Nestor's Content - Page 2 - Universal Devices Forum
+
+## 2026-12-05T18:23:44.053493+00:00
+
+Renamed the plugin's display name from 'Kubra Outage' to 'Power Outage' (registration name, controller nodedef name, controller node name, README title, test alert title/text, user agent, docstrings). No logic, settings, node address or profile id changes; the folder location stays kubra_outage.
+

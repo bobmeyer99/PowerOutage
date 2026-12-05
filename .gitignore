@@ -1,0 +1,21 @@
+# eisy-issued plugin credentials -- never publish
+plugin_*.key
+plugin_*.cert
+*.key
+*.cert
+*.pem
+.iox_env
+
+# local runtime / build files
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+persist/
+files/
+dist/
+svc.pid
+*.pid
+*.lock
+.vscode/

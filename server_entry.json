@@ -1,0 +1,19 @@
+{
+  "name": "Power Outage",
+  "status": "active",
+  "developer": "b9090@hotmail.com",
+  "author": "BobM",
+  "purchaseOptions": [],
+  "type": "python3",
+  "path": "/usr/home/eisy-ai/generated_plugins/kubra_outage",
+  "executable": "main.py",
+  "runAs": "admin",
+  "install": "install.sh",
+  "desc": "Power outage status from any utility's public KUBRA Storm Center outage map (no login needed). Paste the map's kubra.io link in the settings. Shows customers out, percent out, estimated restoration and last update for the whole utility and for the areas you choose, and can send a UD Mobile alert when an outage starts and ends.",
+  "discover": false,
+  "isyAccess": false,
+  "requireEisyui": false,
+  "shortPoll": 600,
+  "longPoll": 3600,
+  "nsid": "3ee6c0df-9495-43d3-be71-4e29e116b995"
+}
